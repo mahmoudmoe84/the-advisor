@@ -133,3 +133,7 @@ Then install as above. In each project, replace `mahmoud-advisor:mahmoud-advisor
 python3 tests/test_hooks.py
 claude plugin validate .
 ```
+
+## Licence
+
+[MIT](LICENSE)

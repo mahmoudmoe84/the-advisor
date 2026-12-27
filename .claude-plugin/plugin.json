@@ -1,9 +1,10 @@
 {
   "name": "the-advisor",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "An advisor that questions the coding agent before it decides, turns mistakes into lessons, and keeps the files that steer agents short.",
   "author": {
     "name": "Mahmoud"
   },
-  "repository": "https://github.com/mahmoudmoe84/the-advisor"
+  "repository": "https://github.com/mahmoudmoe84/the-advisor",
+  "license": "MIT"
 }
