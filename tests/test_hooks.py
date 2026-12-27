@@ -18,7 +18,7 @@ def tool(name, **given):
     return {"type": "assistant", "message": {"content": [{"type": "tool_use", "name": name, "input": given}]}}
 
 
-ADVISOR = tool("Skill", skill="mahmoud-advisor:mahmoud-advisor")
+ADVISOR = tool("Skill", skill="the-advisor:ask")
 
 
 class HookCase(unittest.TestCase):
@@ -52,7 +52,7 @@ class AdvisorFirst(HookCase):
         self.assertEqual(self.run_hook(rows=[ADVISOR, user("1"), note, note, note]).returncode, 0)
 
     def test_reading_about_the_advisor_is_not_asking_it(self):
-        self.assertEqual(self.run_hook(rows=[user("go"), tool("Read", file_path="mahmoud-advisor")]).returncode, 2)
+        self.assertEqual(self.run_hook(rows=[user("go"), tool("Read", file_path="the-advisor")]).returncode, 2)
 
     def test_it_sends_back_only_once(self):
         self.assertEqual(self.run_hook(stop_hook_active=True).returncode, 0)
@@ -100,7 +100,7 @@ class Learn(HookCase):
                       "The link was only in the text, so I missed it.", "غلطة مني واتصلحت."):
             code, said = self.sent(reply)
             self.assertEqual(code, 2, reply)
-            self.assertIn("mahmoud-advisor:learn", said)
+            self.assertIn("the-advisor:learn", said)
             self.assertNotIn("asks the owner", said)
 
     def test_these_are_no_admissions(self):
@@ -110,7 +110,7 @@ class Learn(HookCase):
             self.assertEqual(self.sent(reply)[0], 0, reply)
 
     def test_a_recorded_lesson_passes(self):
-        for call in (tool("Skill", skill="mahmoud-advisor:learn"), tool("Edit", file_path="/p/LEARNING.md"),
+        for call in (tool("Skill", skill="the-advisor:learn"), tool("Edit", file_path="/p/LEARNING.md"),
                      tool("Bash", command="echo '- x' >> LEARNING.md")):
             self.assertEqual(self.sent(rows=[call])[0], 0)
 

@@ -34,13 +34,13 @@ WRITES = re.compile(r">|write|sed -i|tee|patch", re.I)
 MARK = "the advisor has not seen it"
 BACK = (
     f"This asks the owner for a decision, and {MARK}. Take it to the advisor first (Skill "
-    "tool, mahmoud-advisor:mahmoud-advisor). Then ask the owner only what the owner must decide, with the options, the "
+    "tool, the-advisor:ask). Then ask the owner only what the owner must decide, with the options, the "
     "recommendation and the reason. If it is no decision, or the advisor has already seen it, end your turn with one "
     "short line that says so, and do not repeat the reply."
 )
 
 LEARN = (
-    "This reply admits a mistake, and no lesson is recorded. Call the skill mahmoud-advisor:learn now. If a subagent made "
+    "This reply admits a mistake, and no lesson is recorded. Call the skill the-advisor:learn now. If a subagent made "
     "the mistake, you run it with its report. If there is no lesson to keep, end your turn with one short line that says "
     "why, and do not repeat the reply."
 )
@@ -88,7 +88,7 @@ def tool_calls(row):
 
 def asks_the_advisor(name, given):
     called = {"Skill": given.get("skill"), "Agent": given.get("subagent_type")}.get(name) or ""
-    return called.endswith(("mahmoud-advisor", "mahmoud-master-advisor"))
+    return called.endswith(("the-advisor:ask", "the-advisor:advisor"))
 
 
 def records_a_lesson(name, given):

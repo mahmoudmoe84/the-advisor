@@ -1,6 +1,6 @@
 ---
 name: setup-advisory
-description: Set up Mahmoud as the advisor of this repository. Run once per repository, and again to bring in new rules.
+description: Set up the advisor in this repository. Run once per repository, and again to bring in new rules.
 disable-model-invocation: true
 ---
 
@@ -18,7 +18,7 @@ disable-model-invocation: true
    it now, write the test and no line. If it happens again, it moves to a test, `CODING_STANDARDS.md`, `AGENTS.md` or a
    decision record, and the line goes.
 
-   The skill `mahmoud-advisor:learn` finds the place. If it is not installed, find the cause and add the line here.
+   The skill `the-advisor:learn` finds the place. If it is not installed, find the cause and add the line here.
    ```
 
 5. **Add this block to `AGENTS.md`**, word for word. Without an `AGENTS.md`, create it, and import it from `CLAUDE.md`
@@ -27,7 +27,7 @@ disable-model-invocation: true
    ```markdown
    ## The advisor
 
-   Work alone by default. **Stop and ask the advisor before you act** (Skill tool, `mahmoud-advisor:mahmoud-advisor`)
+   Work alone by default. **Stop and ask the advisor before you act** (Skill tool, `the-advisor:ask`)
    when:
 
    - **It is expensive to undo:** where data lives, a vendor, a public address, a promise to a customer.
@@ -44,7 +44,7 @@ disable-model-invocation: true
    evidence, and argue until it is settled.
 
    **Before you end a turn in which you fixed a bug or a review finding, or the user corrected you, call
-   `mahmoud-advisor:learn`.** It finds the lesson's home: a test, the coding standards, this file, a decision record, or a
+   `the-advisor:learn`.** It finds the lesson's home: a test, the coding standards, this file, a decision record, or a
    line in `LEARNING.md`.
    ```
 

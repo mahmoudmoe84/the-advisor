@@ -1,11 +1,11 @@
-# Mahmoud advisor
+# The advisor
 
 A plugin for Claude Code. An advisor that questions the coding agent before it decides, and three small skills that
 keep a project's lessons and rules in order.
 
 | Skill | What it does | Who starts it |
 |---|---|---|
-| `mahmoud-advisor` | Questions the caller, checks each claim, weighs the options and decides. The caller may argue back with facts. | An agent, or you |
+| `ask` | Questions the caller, checks each claim, weighs the options and decides. The caller may argue back with facts. | An agent, or you |
 | `learn` | Turns a mistake into a test, a coding standard or a corrected document | An agent, or you |
 | `prune` | Takes old and bloated text out of `AGENTS.md`, `LEARNING.md` and the decision records | You say yes first |
 | `setup-advisory` | Prepares a project, once | You |
@@ -39,15 +39,29 @@ At the start of a session, a small check asks if you want to prune when `AGENTS.
 ## Install
 
 ```
-claude plugin marketplace add mahmoudmoe84/mahmoud-advisor
-claude plugin install mahmoud-advisor@mahmoud
+claude plugin marketplace add mahmoudmoe84/the-advisor
+claude plugin install the-advisor@mahmoud
 ```
 
 On the web or a phone, add this repository at claude.ai, *Customize > Plugins > Add marketplace*. An uploaded copy works too,
 and does not update by itself.
 
-Then run `/mahmoud-advisor:setup-advisory` once in each project, and again after an update that adds rules. The advisor runs on the model that
-`agents/mahmoud-master-advisor.md` names. Change that line if your account does not have it.
+### From `mahmoud-advisor` (version 1)
+
+Version 2 has a new name, so an update does not bring it. Run:
+
+```
+claude plugin uninstall mahmoud-advisor@mahmoud
+claude plugin marketplace remove mahmoud
+```
+
+Then install as above, and in each project replace `mahmoud-advisor:mahmoud-advisor` with `the-advisor:ask`, and
+`mahmoud-advisor:` with `the-advisor:`.
+
+### First use
+
+Run `/the-advisor:setup-advisory` once in each project, and again after an update that adds rules. The advisor runs on the model that
+`agents/advisor.md` names. Change that line if your account does not have it.
 
 ## Beside other skills
 
